@@ -1,0 +1,4056 @@
+{
+ "nombres": {
+  "bonus": {
+   "CritChanceRating": "Critical",
+   "FervorRating": "Fervor",
+   "ArmorPenetrationRating": "Armor Penetration",
+   "SpellPenetrationRating": "Magic Penetration"
+  },
+  "rarezas": {
+   "Common": "Common",
+   "Uncommon": "Uncommon",
+   "Rare": "Rare",
+   "Epic": "Epic",
+   "Legendary": "Legendary"
+  },
+  "tipos": {
+   "Legs": "Legs",
+   "GearTrinket": "Trinket",
+   "Daggers": "Daggers",
+   "Shield": "Shield",
+   "Sword": "Sword",
+   "Chest": "Chest",
+   "Feet": "Feet",
+   "Waist": "Waist",
+   "Hands": "Hands",
+   "Bow": "Bow",
+   "Shoulders": "Shoulders",
+   "Halos": "Halos",
+   "Staff": "Staff",
+   "Back": "Back",
+   "GreatAxe": "Two-handed Axe",
+   "Head": "Head"
+  },
+  "facciones": {
+   "Crimson": "Crimson Rams",
+   "Demon": "Nightlings",
+   "Kobold": "Kobolds",
+   "Manfish": "Nepsids",
+   "Bee": "Apix",
+   "World": "World"
+  },
+  "afinidades": {
+   "Chaos": "Chaos",
+   "Fire": "Fire",
+   "Physical": "Physical"
+  }
+ },
+ "clases": [
+  "Mage",
+  "Warrior",
+  "Rogue",
+  "Priest"
+ ],
+ "bonus": [
+  {
+   "id": "CritChanceRating",
+   "nombre": "Critical"
+  },
+  {
+   "id": "FervorRating",
+   "nombre": "Fervor"
+  },
+  {
+   "id": "ArmorPenetrationRating",
+   "nombre": "Armor Pen."
+  },
+  {
+   "id": "SpellPenetrationRating",
+   "nombre": "Magic Pen."
+  }
+ ],
+ "probPrismatic": 0.1,
+ "tipos": [
+  "Head",
+  "Shoulders",
+  "Chest",
+  "Back",
+  "Hands",
+  "Waist",
+  "Legs",
+  "Feet",
+  "GearTrinket"
+ ],
+ "alijos": [
+  {
+   "id": "HM_Gear_Cache_35",
+   "nombre": "Hero Gear Cache II",
+   "descripcion": "Contains an Epic gear level 35.",
+   "rareza": "Epic",
+   "tipo": "equipo",
+   "nivel": [
+    35,
+    35
+   ],
+   "tablaBotin": "HM_Items",
+   "piezas": [
+    {
+     "id": "Head_EBee_AssWiz",
+     "nombre": "Hiveracer's Visor",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       222
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       228
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Head_EKobold_FigCle",
+     "nombre": "Mobile Furnace",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       282
+      ],
+      [
+       "Critical",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       289
+      ],
+      [
+       "Critical",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "FervorRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Head_EManfish_Ass",
+     "nombre": "Predatory Vision",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       27
+      ],
+      [
+       "Vitality",
+       21
+      ],
+      [
+       "Armor",
+       251
+      ],
+      [
+       "Critical",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       29
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       257
+      ],
+      [
+       "Critical",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "FervorRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Head_EManfish_Wiz",
+     "nombre": "Veil of the Sea Goddess",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       27
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       195
+      ],
+      [
+       "Magic Penetration",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       29
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       200
+      ],
+      [
+       "Magic Penetration",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "FervorRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "FervorRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Shoulders_EKobold_Wiz",
+     "nombre": "Beacons of the One True Cart",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       20
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       181
+      ],
+      [
+       "Magic Penetration",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       186
+      ],
+      [
+       "Magic Penetration",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Shoulders_ECrimson_AssCle",
+     "nombre": "Gentleram's Shoulderpads",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Rogue"
+     ],
+     "secundario": [
+      "CritChanceRating",
+      "FervorRating"
+     ],
+     "bonus": [
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       206
+      ],
+      [
+       "Critical",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       211
+      ],
+      [
+       "Critical",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Shoulders_EBee_FigCle",
+     "nombre": "Shoulderguards of the Fallen Prince",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       262
+      ],
+      [
+       "Armor Penetration",
+       17
+      ],
+      [
+       "Magic Penetration",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       13
+      ],
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       268
+      ],
+      [
+       "Armor Penetration",
+       18
+      ],
+      [
+       "Magic Penetration",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14
+     }
+    },
+    {
+     "id": "Shoulders_EBee_Wiz",
+     "nombre": "Swarm Radiance",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       20
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       181
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       186
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Chest_EBee_AssCle",
+     "nombre": "Royal Jack's Jacket",
+     "tipo": "Chest",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       286
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       293
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Chest_EManfish_FigWiz",
+     "nombre": "Warplate of the Meropsian Reef",
+     "tipo": "Chest",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       363
+      ],
+      [
+       "Armor Penetration",
+       24
+      ],
+      [
+       "Magic Penetration",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       371
+      ],
+      [
+       "Armor Penetration",
+       24
+      ],
+      [
+       "Magic Penetration",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "FervorRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "FervorRating": 20
+     }
+    },
+    {
+     "id": "Back_EManfish_AssWiz",
+     "nombre": "Cloak of the Fifth Wave Apostle",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "CritChanceRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       13
+      ],
+      [
+       "Intellect",
+       13
+      ],
+      [
+       "Vitality",
+       13
+      ],
+      [
+       "Armor",
+       79
+      ],
+      [
+       "Critical",
+       13
+      ],
+      [
+       "Magic Penetration",
+       13
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       14
+      ],
+      [
+       "Intellect",
+       14
+      ],
+      [
+       "Vitality",
+       14
+      ],
+      [
+       "Armor",
+       81
+      ],
+      [
+       "Critical",
+       13
+      ],
+      [
+       "Magic Penetration",
+       13
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Back_EBee_FigAss",
+     "nombre": "Drape of the Hivetree",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       11
+      ],
+      [
+       "Dexterity",
+       13
+      ],
+      [
+       "Vitality",
+       13
+      ],
+      [
+       "Armor",
+       113
+      ],
+      [
+       "Armor Penetration",
+       13
+      ],
+      [
+       "Fervor",
+       13
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Dexterity",
+       14
+      ],
+      [
+       "Vitality",
+       14
+      ],
+      [
+       "Armor",
+       115
+      ],
+      [
+       "Armor Penetration",
+       13
+      ],
+      [
+       "Fervor",
+       13
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 10,
+      "SpellPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 10,
+      "SpellPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Back_EKobold_Cle",
+     "nombre": "Perfect Coalveil",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       15
+      ],
+      [
+       "Vitality",
+       14
+      ],
+      [
+       "Armor",
+       70
+      ],
+      [
+       "Critical",
+       25
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       16
+      ],
+      [
+       "Vitality",
+       15
+      ],
+      [
+       "Armor",
+       71
+      ],
+      [
+       "Critical",
+       26
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Hands_ECrimson_Wiz",
+     "nombre": "Gloves of the Monastery",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       20
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       153
+      ],
+      [
+       "Critical",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       157
+      ],
+      [
+       "Critical",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Hands_ECrimson_Fig",
+     "nombre": "Holy Crimson Gloves",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       307
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       314
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Hands_ECrimson_Ass",
+     "nombre": "Protectors of the Counterfeiter",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       20
+      ],
+      [
+       "Vitality",
+       15
+      ],
+      [
+       "Armor",
+       197
+      ],
+      [
+       "Critical",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Vitality",
+       16
+      ],
+      [
+       "Armor",
+       202
+      ],
+      [
+       "Critical",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EKobold_Ass",
+     "nombre": "Relic of the Four Hundred",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       20
+      ],
+      [
+       "Vitality",
+       15
+      ],
+      [
+       "Armor",
+       197
+      ],
+      [
+       "Armor Penetration",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Vitality",
+       16
+      ],
+      [
+       "Armor",
+       202
+      ],
+      [
+       "Armor Penetration",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EManfish_WizCle",
+     "nombre": "Seaweed Waistwrap",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       153
+      ],
+      [
+       "Magic Penetration",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       157
+      ],
+      [
+       "Magic Penetration",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EManfish_Fig",
+     "nombre": "Shell Swimming Belt",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Manfish",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       307
+      ],
+      [
+       "Armor Penetration",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       314
+      ],
+      [
+       "Armor Penetration",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Legs_EBee_WizCle",
+     "nombre": "Honeywalker's Treads",
+     "tipo": "Legs",
+     "categoria": "armadura",
+     "faccion": "Bee",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       223
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       229
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Legs_EKobold_AssWiz",
+     "nombre": "Pants of the First Scout",
+     "tipo": "Legs",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       254
+      ],
+      [
+       "Armor Penetration",
+       24
+      ],
+      [
+       "Magic Penetration",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       260
+      ],
+      [
+       "Armor Penetration",
+       24
+      ],
+      [
+       "Magic Penetration",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "FervorRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "FervorRating": 20
+     }
+    },
+    {
+     "id": "Feet_ECrimson_FigCle",
+     "nombre": "Heretics Crushers",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       242
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       13
+      ],
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       248
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Feet_EKobold_FigAss",
+     "nombre": "March of Ratsar",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Kobold",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       270
+      ],
+      [
+       "Critical",
+       17
+      ],
+      [
+       "Armor Penetration",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       13
+      ],
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       277
+      ],
+      [
+       "Critical",
+       18
+      ],
+      [
+       "Armor Penetration",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "FervorRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Feet_ECrimson_Wiz",
+     "nombre": "Treads of the Oracle",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Crimson",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [
+      "FervorRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       20
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       167
+      ],
+      [
+       "Critical",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       171
+      ],
+      [
+       "Critical",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    }
+   ]
+  },
+  {
+   "id": "HM_Demon_Cache_35",
+   "nombre": "Chaotic Gear Cache II",
+   "descripcion": "Contains an Epic Nightling piece of gear level 35.",
+   "rareza": "Epic",
+   "tipo": "equipo",
+   "nivel": [
+    35,
+    35
+   ],
+   "tablaBotin": "HM_DemonGear",
+   "piezas": [
+    {
+     "id": "Head_EDemon_FigWiz",
+     "nombre": "Dreadful Gaze",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       282
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       289
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Head_EDemon_Wiz",
+     "nombre": "Eye of Rill'Kogg",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       27
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       195
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       29
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       200
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Head_EDemon_AssCle",
+     "nombre": "Horns of Young Abaddonk",
+     "tipo": "Head",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       222
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       228
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Shoulders_EDemon_Cle",
+     "nombre": "Dark Occultist's Amice",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       181
+      ],
+      [
+       "Magic Penetration",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       186
+      ],
+      [
+       "Magic Penetration",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Shoulders_EDemon_Fig",
+     "nombre": "Jaws From Another World",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       363
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       371
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Shoulders_EDemon_AssWiz",
+     "nombre": "Spaulders of the Infernal Pools",
+     "tipo": "Shoulders",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       206
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       211
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Chest_EDemon_FigCle",
+     "nombre": "Chaotic Embrace",
+     "tipo": "Chest",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       363
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       371
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Chest_EDemon_WizCle",
+     "nombre": "Niflelian Dreadrobe",
+     "tipo": "Chest",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Intellect",
+       21
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       251
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Intellect",
+       22
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       257
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Chest_EDemon_Ass",
+     "nombre": "Vest of the Thousand Summonings",
+     "tipo": "Chest",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       27
+      ],
+      [
+       "Vitality",
+       21
+      ],
+      [
+       "Armor",
+       323
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       29
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       331
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Back_EDemon_Cle",
+     "nombre": "Devourer's Wingwrap",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       15
+      ],
+      [
+       "Vitality",
+       14
+      ],
+      [
+       "Armor",
+       70
+      ],
+      [
+       "Magic Penetration",
+       25
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       16
+      ],
+      [
+       "Vitality",
+       15
+      ],
+      [
+       "Armor",
+       71
+      ],
+      [
+       "Magic Penetration",
+       26
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 10,
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 10,
+      "FervorRating": 10,
+      "ArmorPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Back_EDemon_FigWiz",
+     "nombre": "Smile of the Deceiver",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       11
+      ],
+      [
+       "Intellect",
+       13
+      ],
+      [
+       "Vitality",
+       14
+      ],
+      [
+       "Armor",
+       101
+      ],
+      [
+       "Fervor",
+       25
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Intellect",
+       14
+      ],
+      [
+       "Vitality",
+       15
+      ],
+      [
+       "Armor",
+       103
+      ],
+      [
+       "Fervor",
+       26
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Back_EDemon_Ass",
+     "nombre": "Wings of the Ascending Nigthling",
+     "tipo": "Back",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       17
+      ],
+      [
+       "Vitality",
+       12
+      ],
+      [
+       "Armor",
+       90
+      ],
+      [
+       "Fervor",
+       25
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       19
+      ],
+      [
+       "Vitality",
+       12
+      ],
+      [
+       "Armor",
+       92
+      ],
+      [
+       "Fervor",
+       26
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 10,
+      "ArmorPenetrationRating": 10,
+      "SpellPenetrationRating": 10
+     }
+    },
+    {
+     "id": "Hands_EDemon_FigAss",
+     "nombre": "Fists of the Nightlord",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Vitality",
+       17
+      ],
+      [
+       "Armor",
+       248
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       13
+      ],
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       254
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Hands_EDemon_AssWiz",
+     "nombre": "Gauntlets of the Souleater",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       17
+      ],
+      [
+       "Armor",
+       175
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       179
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Hands_EDemon_WizCle",
+     "nombre": "Gloves of Shaarlize Te'Ror",
+     "tipo": "Hands",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       153
+      ],
+      [
+       "Magic Penetration",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       157
+      ],
+      [
+       "Magic Penetration",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EDemon_AssWiz",
+     "nombre": "Aspirant Clasp",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       17
+      ],
+      [
+       "Armor",
+       175
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       179
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EDemon_Cle",
+     "nombre": "Belt of Carnage",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "FervorRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       153
+      ],
+      [
+       "Magic Penetration",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       157
+      ],
+      [
+       "Magic Penetration",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "FervorRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Waist_EDemon_FigCle",
+     "nombre": "Waistguard of Anger",
+     "tipo": "Waist",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       12
+      ],
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       222
+      ],
+      [
+       "Magic Penetration",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       13
+      ],
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       227
+      ],
+      [
+       "Magic Penetration",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Legs_EDemon_AssCle",
+     "nombre": "Leggins of the Fallen God",
+     "tipo": "Legs",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Faith",
+       17
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       254
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Faith",
+       18
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       260
+      ],
+      [
+       "Magic Penetration",
+       24
+      ],
+      [
+       "Fervor",
+       24
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Legs_EDemon_FigAss",
+     "nombre": "Worldbreaker's Greaves",
+     "tipo": "Legs",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Rogue",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Dexterity",
+       21
+      ],
+      [
+       "Vitality",
+       23
+      ],
+      [
+       "Armor",
+       361
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Dexterity",
+       22
+      ],
+      [
+       "Vitality",
+       25
+      ],
+      [
+       "Armor",
+       369
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Legs_EDemon_Wiz",
+     "nombre": "Worldeater Pants",
+     "tipo": "Legs",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Intellect",
+       27
+      ],
+      [
+       "Vitality",
+       26
+      ],
+      [
+       "Armor",
+       223
+      ],
+      [
+       "Fervor",
+       47
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Intellect",
+       29
+      ],
+      [
+       "Vitality",
+       28
+      ],
+      [
+       "Armor",
+       229
+      ],
+      [
+       "Fervor",
+       49
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 19,
+      "ArmorPenetrationRating": 19,
+      "SpellPenetrationRating": 19
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 20,
+      "ArmorPenetrationRating": 20,
+      "SpellPenetrationRating": 20
+     }
+    },
+    {
+     "id": "Feet_EDemon_WizCle",
+     "nombre": "Maat Demon's Old Slippers",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Intellect",
+       15
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       167
+      ],
+      [
+       "Magic Penetration",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Intellect",
+       16
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       171
+      ],
+      [
+       "Magic Penetration",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Feet_EDemon_AssCle",
+     "nombre": "Nightdog Leather Boots",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Priest",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Dexterity",
+       15
+      ],
+      [
+       "Faith",
+       12
+      ],
+      [
+       "Vitality",
+       18
+      ],
+      [
+       "Armor",
+       190
+      ],
+      [
+       "Magic Penetration",
+       17
+      ],
+      [
+       "Fervor",
+       17
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Dexterity",
+       16
+      ],
+      [
+       "Faith",
+       13
+      ],
+      [
+       "Vitality",
+       19
+      ],
+      [
+       "Armor",
+       195
+      ],
+      [
+       "Magic Penetration",
+       18
+      ],
+      [
+       "Fervor",
+       18
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Feet_EDemon_Fig",
+     "nombre": "Peace Stompers",
+     "tipo": "Feet",
+     "categoria": "armadura",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [
+      "CritChanceRating",
+      "ArmorPenetrationRating",
+      "SpellPenetrationRating"
+     ],
+     "prismatic": true,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Strength",
+       17
+      ],
+      [
+       "Vitality",
+       20
+      ],
+      [
+       "Armor",
+       335
+      ],
+      [
+       "Fervor",
+       35
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Strength",
+       18
+      ],
+      [
+       "Vitality",
+       22
+      ],
+      [
+       "Armor",
+       343
+      ],
+      [
+       "Fervor",
+       36
+      ]
+     ],
+     "bonusVal": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     },
+     "bonusValFlawless": {
+      "CritChanceRating": 14,
+      "ArmorPenetrationRating": 14,
+      "SpellPenetrationRating": 14
+     }
+    },
+    {
+     "id": "Trinket_Demon_E",
+     "nombre": "Finger of Sukuna'Maatata",
+     "tipo": "GearTrinket",
+     "categoria": "otro",
+     "faccion": "Demon",
+     "afinidad": null,
+     "rareza": "Epic",
+     "clases": [
+      "Mage",
+      "Priest",
+      "Rogue",
+      "Warrior"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "iLevel": 380,
+     "stats": [
+      [
+       "Critical",
+       50
+      ]
+     ],
+     "statsFlawless": [
+      [
+       "Critical",
+       52
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HM_Weapon_Cache_35",
+   "nombre": "Hero Weapon Cache II",
+   "descripcion": "Contains an Epic world weapon level 35.",
+   "rareza": "Epic",
+   "tipo": "armas",
+   "nivel": [
+    35,
+    35
+   ],
+   "tablaBotin": "WorldWeaponWithAffinity",
+   "piezas": [
+    {
+     "id": "Bow_Craft",
+     "nombre": "Credence",
+     "tipo": "Bow",
+     "categoria": "arma",
+     "faccion": "World",
+     "afinidad": "Physical",
+     "rareza": "Rare",
+     "clases": [
+      "Rogue"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Epic",
+       "prob": 0.9615
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.0385
+      }
+     ]
+    },
+    {
+     "id": "Shield_Craft",
+     "nombre": "Dominion",
+     "tipo": "Shield",
+     "categoria": "arma",
+     "faccion": "World",
+     "afinidad": "Physical",
+     "rareza": "Rare",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "FervorRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Epic",
+       "prob": 0.9615
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.0385
+      }
+     ]
+    },
+    {
+     "id": "Staff_Craft",
+     "nombre": "Radiance",
+     "tipo": "Staff",
+     "categoria": "arma",
+     "faccion": "World",
+     "afinidad": "Fire",
+     "rareza": "Rare",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "SpellPenetrationRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Epic",
+       "prob": 0.9615
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.0385
+      }
+     ]
+    },
+    {
+     "id": "Sword_Craft",
+     "nombre": "Glory",
+     "tipo": "Sword",
+     "categoria": "arma",
+     "faccion": "World",
+     "afinidad": "Physical",
+     "rareza": "Rare",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "ArmorPenetrationRating",
+      "FervorRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Epic",
+       "prob": 0.9615
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.0385
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Rift_Weapon_Cache_35",
+   "nombre": "Chaotic Weapon Cache II",
+   "descripcion": "Contains a Nightling weapon level 35.",
+   "rareza": "Rare",
+   "tipo": "armas",
+   "nivel": [
+    35,
+    35
+   ],
+   "tablaBotin": "Rift_WeaponWithAffinity",
+   "piezas": [
+    {
+     "id": "Daggers_Demondash",
+     "nombre": "Nibsham's Liberators",
+     "tipo": "Daggers",
+     "categoria": "arma",
+     "faccion": "Demon",
+     "afinidad": "Chaos",
+     "rareza": "Rare",
+     "clases": [
+      "Mage",
+      "Rogue"
+     ],
+     "secundario": [
+      "FervorRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Uncommon",
+       "prob": 0.15
+      },
+      {
+       "id": "Rare",
+       "prob": 0.59
+      },
+      {
+       "id": "Epic",
+       "prob": 0.25
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.01
+      }
+     ]
+    },
+    {
+     "id": "GA_Demon",
+     "nombre": "Worldsplitter",
+     "tipo": "GreatAxe",
+     "categoria": "arma",
+     "faccion": "Demon",
+     "afinidad": "Chaos",
+     "rareza": "Rare",
+     "clases": [
+      "Priest",
+      "Warrior"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Uncommon",
+       "prob": 0.15
+      },
+      {
+       "id": "Rare",
+       "prob": 0.59
+      },
+      {
+       "id": "Epic",
+       "prob": 0.25
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.01
+      }
+     ]
+    },
+    {
+     "id": "Halos_Demon",
+     "nombre": "Mirrors of the Nightgoddesses",
+     "tipo": "Halos",
+     "categoria": "arma",
+     "faccion": "Demon",
+     "afinidad": "Chaos",
+     "rareza": "Rare",
+     "clases": [
+      "Mage",
+      "Priest"
+     ],
+     "secundario": [
+      "FervorRating",
+      "SpellPenetrationRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Uncommon",
+       "prob": 0.15
+      },
+      {
+       "id": "Rare",
+       "prob": 0.59
+      },
+      {
+       "id": "Epic",
+       "prob": 0.25
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.01
+      }
+     ]
+    },
+    {
+     "id": "Staff_SummonDemon",
+     "nombre": "Silhouette of Almaz",
+     "tipo": "Staff",
+     "categoria": "arma",
+     "faccion": "Crimson",
+     "afinidad": "Chaos",
+     "rareza": "Rare",
+     "clases": [
+      "Mage"
+     ],
+     "secundario": [
+      "CritChanceRating"
+     ],
+     "bonus": [],
+     "prismatic": false,
+     "rarezas": [
+      {
+       "id": "Uncommon",
+       "prob": 0.15
+      },
+      {
+       "id": "Rare",
+       "prob": 0.59
+      },
+      {
+       "id": "Epic",
+       "prob": 0.25
+      },
+      {
+       "id": "Legendary",
+       "prob": 0.01
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

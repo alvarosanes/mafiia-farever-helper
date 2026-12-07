@@ -1,0 +1,6 @@
+-cp ../../dl/hlx-core-main/hlx-runtime/src
+-D hl-ver=1.16.0
+-cp src
+-main modutils.ModUtilsMod
+-dce full
+-hl build/mod-utils/mod-utils.hl

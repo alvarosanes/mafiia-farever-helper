@@ -1,0 +1,25 @@
+# binarios (el .exe se publica en Releases)
+*.exe
+dist/
+
+# datos personales que la app y el bot generan al usarse
+bot/intentos.jsonl
+bot/objetivos.json
+bot/progreso.json
+bot/estado_bot.json
+bot/args_lanzados.txt
+bot/juego.json
+bot/ventana.json
+bot/anomalias*.jsonl
+bot/anomalias_vistas.txt
+bot/bucle.log
+bot/PARAR
+bot/ALIJO_FUERA
+bot/rutas_prueba/
+
+# compilacion del mod y datos extraidos del juego
+mod/mod-utils/build/
+out/
+dl/
+__pycache__/
+*.tmp

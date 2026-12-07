@@ -1,0 +1,75 @@
+MAFIIA FAREVER HELPER
+=====================
+
+Rerollea los caches de Farever (Hero Gear Cache II, Chaotic Gear Cache II, Hero/Chaotic
+Weapon Cache II) con personajes desechables hasta que salga la pieza que buscas.
+Cuando sale, te avisa y deja la ventana de elección abierta en el juego: la pieza la eliges tú.
+
+
+QUÉ NECESITAS
+-------------
+1. Windows 10 u 11 y Farever instalado desde Steam.
+2. HLX Core, el cargador de mods de Farever. Se instala con Vortex desde Nexus Mods.
+3. Python 3 (gratis): https://www.python.org/downloads/
+   Al instalarlo, marca la casilla "Add python.exe to PATH".
+4. El cache que quieras rerollear, guardado en el banco (stash) compartido de la cuenta.
+5. Al menos 2 huecos libres de personaje (la cuenta admite 8, así que puedes tener
+   como mucho 6 personajes tuyos).
+6. Una montura en la colección de la cuenta.
+
+La app comprueba todo esto y, si falta algo, te dice qué es y qué hacer.
+
+
+INSTALACIÓN
+-----------
+1. Si has descargado el .zip de internet: clic derecho en el .zip > Propiedades >
+   marca "Desbloquear" > Aceptar. Después extráelo en cualquier carpeta.
+2. Abre "Mafiia Farever Helper.exe".
+   Si Windows muestra "Windows protegió su PC": "Más información" > "Ejecutar de todas formas"
+   (la app no está firmada digitalmente).
+3. Con el juego CERRADO, pulsa "Instalar mod" (arriba, junto a "Mod no instalado").
+   Instala "Mod Utils", el mod que permite a la app manejar el juego.
+4. La carpeta del juego se detecta sola. Si no la encuentra, en Ajustes (la tuerca) >
+   "Carpeta del juego" > "Cambiar…" y elige la carpeta donde está Farever.exe.
+
+
+USO
+---
+1. Abre el juego y quédate en la pantalla de selección de personaje.
+2. En la app elige el cache, la clase y las piezas que quieres (marca el bonus de infusión
+   y si la quieres Prismatic). El buscador entiende abreviaturas: "vsg", "casco", "crit"...
+3. Pulsa "Iniciar". Puedes dejar el juego en segundo plano mientras el bot trabaja.
+4. Cuando sale una pieza objetivo, el bot se para, la app te avisa y la ventana del cache
+   queda abierta en el juego para que elijas tú.
+
+Para parar: "Parar tras este intento" termina el intento en curso con el cache devuelto
+al stash (es lo normal). "Parar ya" corta en el momento y el cache podría quedarse en el
+inventario del personaje desechable.
+
+
+IMPORTANTE
+----------
+- El bot crea y borra solo personajes llamados 111, 222, 333 y 444 de nivel 5 o menos.
+  No uses esos nombres para tus personajes.
+- La clase que eliges en la app es la de los personajes que crea el bot: cada cache solo
+  da piezas de la clase del personaje que lo abre.
+- No juegues con tus personajes mientras el bot está en marcha.
+- Úsalo bajo tu responsabilidad: automatizar acciones puede ir contra las normas del juego.
+
+
+ACTUALIZAR A UNA VERSIÓN NUEVA
+------------------------------
+1. En la app pulsa "Parar tras este intento" (si el bot está en marcha) y cierra la app.
+2. Extrae el .zip nuevo ENCIMA de la carpeta de la app, aceptando reemplazar los archivos.
+   Así conservas tu historial, tu selección de piezas y tus ajustes (el .zip no los trae).
+3. Abre la app. Si la versión nueva trae cambios en el mod, verás el aviso
+   "Hay que actualizar el mod": cierra el juego y pulsa "Actualizar mod".
+   La app instala el mod nuevo y quita lo que sobre de versiones anteriores
+   (por ejemplo "cofre-watcher", el nombre antiguo del mod).
+La versión de la app y del mod aparece en Ajustes (la tuerca).
+
+
+DESINSTALAR
+-----------
+Borra la carpeta de la app y, en la carpeta del juego, hlx\mods\mod-utils y
+hlx\config\mod-utils.
