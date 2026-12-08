@@ -7,6 +7,9 @@ Uso:
   python bucle.py --auto-borrar   rotacion: borra el alt mas antiguo cuando hay 2+ (autorizado)
   python bucle.py --reintentos K  si un intento falla ANTES de sacar el alijo, reintenta (K seguidos)
   python bucle.py --borrar        borra los alts 111-444 (SOLO tras confirmarlo el usuario)
+  python bucle.py --wifi          modo Wifi (mod 0.21): saca, abre y devuelve el cache desde el
+                                  spawn, sin montura, ruta ni banco. Si devolver a distancia falla,
+                                  lo devuelve por la ruta de siempre.
 
 Objetivos: bot/objetivos.json (lo escribe el panel) -> {"alijo","clase","piezas":[{id,bonus[],prismatic}]}
 Si no existe se usa config.json del mod (objetivos/bonus/requierePrismatic).
@@ -41,6 +44,7 @@ ESTADO = os.path.join(AQUI, "estado_bot.json")
 CONFIG = os.path.join(cw.DIR, "config.json")
 BLOQUEO = os.path.join(AQUI, "ALIJO_FUERA")
 ROTAR = False  # se activa con --auto-borrar
+WIFI = False   # se activa con --wifi: stash a distancia, sin ruta
 
 
 class Fallo(Exception):
@@ -293,6 +297,73 @@ FASES = {}  # segundos desde el inicio del intento en que acaba cada fase (se gu
 T_INTENTO = [0.0]
 
 
+def esperar_en_mundo(timeout=120):
+    """Sin 'preparar' no hay evento 'preparado': se pregunta al mod hasta que el alt esta en el mundo."""
+    fin = time.time() + timeout
+    while time.time() < fin:
+        ok, det = cmd("estado_heroe", obligatorio=False, callar_fallo=True)
+        try:
+            est = json.loads(det) if ok else {}
+        except ValueError:
+            est = {}
+        if est.get("enMundo"):
+            if not est.get("esAlt"):
+                raise FalloGrave("he entrado con un personaje que no es alt (" + str(est.get("nombre")) + ")")
+            return est
+        time.sleep(0.3)
+    raise Fallo("el alt no ha llegado al mundo")
+
+
+def sacar_wifi():
+    """Saca el cache a distancia. Mientras el stash aun no ha llegado al cliente el mod
+    responde 'remoto: ...' sin enviar nada al servidor: eso se reintenta. Un rechazo del
+    servidor nunca se reintenta."""
+    global ALIJO_FUERA
+    fin = time.time() + 15
+    while True:
+        ok, det = cmd("sacar_alijo", obligatorio=False, callar_fallo=True, remoto="1")
+        if ok:
+            log("  ok    sacar_alijo (wifi)  " + det)
+            ALIJO_FUERA = True
+            estado(alijoFuera=True)
+            return
+        if det == "el stash no esta abierto":
+            # mod anterior a 0.21: ignora remoto=1 y no ha pedido nada al servidor
+            raise FalloGrave("Wifi necesita el mod 0.21: cierra el juego y pulsa «Actualizar mod» en la app")
+        if not det.startswith("remoto:"):
+            # el servidor ha contestado que no (o no ha contestado): el cache puede estar fuera
+            ALIJO_FUERA = True
+            estado(alijoFuera=True)
+            raise FalloGrave("Wifi: el servidor no deja sacar el cache a distancia (" + det + "). Apaga Wifi en Ajustes.")
+        if time.time() > fin:
+            raise Fallo("Wifi: el stash no ha llegado (" + det + ")")
+        time.sleep(0.3)
+
+
+def devolver_wifi():
+    """Devuelve el cache a distancia; si falla, por la ruta de siempre (montura, ruta, banco)."""
+    ok, det = cmd("devolver_alijo", obligatorio=False, remoto="1")
+    if ok:
+        return
+    log("  Wifi: no se ha podido devolver a distancia (" + det + "); voy al banco")
+    fase("Devolviendo por el banco")
+    cmd("equipar_montura", timeout=30)
+    time.sleep(1.5)
+    for i in range(3):
+        ok, _ = cmd("montar", timeout=20, obligatorio=(i == 2))
+        if ok:
+            break
+        time.sleep(2)
+    time.sleep(1)
+    desde = cw._tam()
+    cmd("ruta")
+    e = esperar(["ruta_fin", "ruta_parada"], desde, 150)
+    if e is None or e["tipo"] != "ruta_fin":
+        raise Fallo("ruta hacia el banco: " + (json.dumps(e["datos"]) if e else "sin noticias"))
+    abrir_banco()
+    cmd("devolver_alijo")
+
+
 def marca(nombre):
     FASES[nombre] = round(time.time() - T_INTENTO[0], 1)
 
@@ -357,19 +428,26 @@ def intento(n, continuar=False):
         marca("creado")
         time.sleep(ESPERA_MENU)
 
-        # entrar: el mod hace solo lore -> montura -> montar -> ruta nada mas cargar
-        fase(f"Entrando con {alt}")
-        desde = cw._tam()
-        cmd("entrar", nombre=alt, preparar="1")
-        e = esperar("preparado", desde, 120)
-        if e is None or not e["datos"].get("ok"):
-            raise Fallo("preparacion: " + (json.dumps(e["datos"]) if e else "sin noticias"))
-        log(f"  preparado en {e['datos'].get('segundos')} s desde 'entrar'")
-        marca("en_mundo")
-        fase("Cabalgando al Guild Merchant")
+        if WIFI:
+            # Wifi: entrar sin preparar (ni montura ni ruta) y esperar a estar en el mundo
+            fase(f"Entrando con {alt}")
+            cmd("entrar", nombre=alt)
+            esperar_en_mundo()
+            marca("en_mundo")
+        else:
+            # entrar: el mod hace solo lore -> montura -> montar -> ruta nada mas cargar
+            fase(f"Entrando con {alt}")
+            desde = cw._tam()
+            cmd("entrar", nombre=alt, preparar="1")
+            e = esperar("preparado", desde, 120)
+            if e is None or not e["datos"].get("ok"):
+                raise Fallo("preparacion: " + (json.dumps(e["datos"]) if e else "sin noticias"))
+            log(f"  preparado en {e['datos'].get('segundos')} s desde 'entrar'")
+            marca("en_mundo")
+            fase("Cabalgando al Guild Merchant")
 
-    junto_al_merchant = False
-    if continuar:
+    junto_al_merchant = WIFI  # en Wifi no hace falta ir al merchant
+    if continuar and not WIFI:
         with open(os.path.join(AQUI, "ruta.json"), encoding="utf-8") as f:
             fin_ruta = json.load(f)["puntos"][-1]
         d = ((est["x"] - fin_ruta["x"]) ** 2 + (est["y"] - fin_ruta["y"]) ** 2) ** 0.5
@@ -400,12 +478,17 @@ def intento(n, continuar=False):
         marca("ruta")
 
     # alijo
-    fase("Abriendo el banco")
-    abrir_banco()
-    ALIJO_FUERA = True
-    estado(alijoFuera=True)
-    marca("banco")
-    cmd("sacar_alijo")  # responde cuando el servidor confirma el traslado
+    if WIFI:
+        fase("Sacando el cache (Wifi)")
+        sacar_wifi()
+        marca("sacar")
+    else:
+        fase("Abriendo el banco")
+        abrir_banco()
+        ALIJO_FUERA = True
+        estado(alijoFuera=True)
+        marca("banco")
+        cmd("sacar_alijo")  # responde cuando el servidor confirma el traslado
     time.sleep(0.2)
     fase("Abriendo el alijo")
     desde = cw._tam()
@@ -450,8 +533,11 @@ def intento(n, continuar=False):
             break
         time.sleep(0.2)
     time.sleep(0.3)
-    abrir_banco()
-    cmd("devolver_alijo")  # responde cuando el servidor confirma el traslado
+    if WIFI:
+        devolver_wifi()
+    else:
+        abrir_banco()
+        cmd("devolver_alijo")  # responde cuando el servidor confirma el traslado
     ALIJO_FUERA = False
     estado(alijoFuera=False)
     time.sleep(0.3)
@@ -533,7 +619,7 @@ def sincronizar_ruta():
 
 
 def main():
-    global ROTAR, ALIJO_FUERA
+    global ROTAR, ALIJO_FUERA, WIFI
     args = sys.argv[1:]
     estado(activo=True, pid=os.getpid(), inicio=time.time(), sesion=time.strftime("%Y%m%d-%H%M%S"),
            intento=0, alt=None, alijoFuera=False, objetivo=None, ultimo=None, error=None, salida=None, fin=None, reintentosHechos=0)
@@ -555,7 +641,10 @@ def main():
     max_min = valor(args, "--max-min", 0)
     reintentos = valor(args, "--reintentos", 0)
     ROTAR = "--auto-borrar" in args
-    estado(maximo=maximo, maxMin=max_min, reintentos=reintentos)
+    WIFI = "--wifi" in args
+    if WIFI:
+        log("Modo Wifi: stash a distancia, sin ruta")
+    estado(maximo=maximo, maxMin=max_min, reintentos=reintentos, wifi=WIFI)
     inicio = time.time()
     n = 0
     seguidos = 0

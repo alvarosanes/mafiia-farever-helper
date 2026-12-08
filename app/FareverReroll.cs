@@ -215,7 +215,7 @@ namespace FareverReroll
         string progFirma, progDesde;
         Dictionary<string, TextBlock> probPieza = new Dictionary<string, TextBlock>();
         TextBox inMax, inMin, inReint;
-        CheckBox swRotar;
+        CheckBox swRotar, swWifi;
         Border pill; TextBlock pillTxt, txtFase, txtFaseSub;
         Button btnIniciar, btnParar, btnPararYa, btnInstalar, btnProbar;
         TextBlock txtJuego, txtMod, txtConexion; System.Windows.Shapes.Ellipse dotJuego, dotMod;
@@ -563,7 +563,7 @@ namespace FareverReroll
                     {"alijo", alijoSel}, {"clase", claseSel}, {"piezas", piezas},
                     {"opciones", new Dictionary<string, object> {
                         {"max", Num(inMax, 0)}, {"maxMin", Num(inMin, 0)}, {"reintentos", Num(inReint, 2)},
-                        {"rotar", swRotar.IsChecked == true} }},
+                        {"rotar", swRotar.IsChecked == true}, {"wifi", swWifi.IsChecked == true} }},
                     {"ui", new Dictionary<string, object> { {"recuerdo", recuerdo} }} };
                 J.Escribir(RutaObjetivos, o);
                 // el mod lee alijo/clase de config.json al arrancar el juego: se mantiene en sintonia
@@ -736,6 +736,16 @@ namespace FareverReroll
             swRotar = new CheckBox { Style = Est("Interruptor"), IsChecked = J.G(opciones, "rotar") == null || J.B(opciones, "rotar"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
             swRotar.Click += (s, e) => PedirGuardar();
             Grid.SetRow(swRotar, 3); Grid.SetColumn(swRotar, 1); opc.Children.Add(swRotar);
+            // Wifi: saca, abre y devuelve el cache desde el spawn sin ir al banco (mod 0.21)
+            opc.RowDefinitions.Add(new RowDefinition());
+            var lw = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
+            lw.Children.Add(T("Wifi", 13, TEXTO, FontWeights.SemiBold));
+            var lws = T("Usa el stash a distancia: sin montura, ruta ni banco (~16 s por intento). Apagado = la ruta de siempre", 11.5, APAGADO, FontWeights.Normal);
+            lws.TextWrapping = TextWrapping.Wrap; lw.Children.Add(lws);
+            Grid.SetRow(lw, 4); opc.Children.Add(lw);
+            swWifi = new CheckBox { Style = Est("Interruptor"), IsChecked = J.B(opciones, "wifi"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+            swWifi.Click += (s, e) => PedirGuardar();
+            Grid.SetRow(swWifi, 4); Grid.SetColumn(swWifi, 1); opc.Children.Add(swWifi);
 
             raizGrid.Children.Add(izq);
 
@@ -934,6 +944,7 @@ namespace FareverReroll
             var a = "--max " + Num(inMax, 0) + " --reintentos " + Num(inReint, 2);
             if (Num(inMin, 0) > 0) a += " --max-min " + Num(inMin, 0);
             if (swRotar.IsChecked == true) a += " --auto-borrar";
+            if (swWifi.IsChecked == true) a += " --wifi";
             return a;
         }
 
@@ -1771,7 +1782,7 @@ namespace FareverReroll
             }
             catch { return "?"; }
         }
-        const string VERSION_APP = "1.0";
+        const string VERSION_APP = "1.1";
         static string Hash(string f)
         {
             using (var s = File.OpenRead(f)) using (var h = SHA256.Create()) return Convert.ToBase64String(h.ComputeHash(s));

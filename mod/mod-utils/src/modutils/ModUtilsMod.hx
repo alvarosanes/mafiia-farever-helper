@@ -276,8 +276,9 @@ class ModUtilsMod {
             case "borrar_alt": cmdBorrarAlts(id, texto(campo(c, "heroID")));
             case "salir": cmdSalir(id);
             case "equipar_montura": cmdEquiparMontura(id);
-            case "sacar_alijo": cmdMoverAlijo(id, true);
-            case "devolver_alijo": cmdMoverAlijo(id, false);
+            case "sacar_alijo": cmdMoverAlijo(id, true, texto(campo(c, "remoto")) == "1");
+            case "devolver_alijo": cmdMoverAlijo(id, false, texto(campo(c, "remoto")) == "1");
+            case "bancos": cmdBancos(id);
             case "abrir_alijo": cmdAbrirAlijo(id);
             case "cerrar_propuesta": cmdCerrarPropuesta(id);
             case "estado_heroe": resultado(id, accion, true, Json.stringify(estadoHeroe()));
@@ -466,11 +467,64 @@ class ModUtilsMod {
         if (rechazado(razon)) fin(false, "rechazado: " + texto(razon));
     }
 
-    static function cmdMoverAlijo(id:Int, sacar:Bool):Void {
+    // ---------- Stash remoto (0.21, experimental) ----------
+    // El stash es hero.loadout.banks[i] (es lo unico que lee BankWindow.getInventory).
+    // El codigo de servidor que viene en el juego (Inventory.checkTransfer) solo valida
+    // propiedad y hueco, no distancia al banco. Con remoto=1 se pide el traspaso sin
+    // abrir el banco. Prueba unica: si el servidor rechaza, no se repite.
+
+    static var bancoRemoto:Int = -1;
+
+    static function bancosDelHeroe():Array<Dynamic> {
+        var hero = campo(gameApp, "hero");
+        var banks = campo(campo(hero, "loadout"), "banks");
+        return arrayDe(campo(banks, "array"));
+    }
+
+    static function cmdBancos(id:Int):Void {
+        if (!exigirAlt(id, "bancos")) return;
+        var info:Array<Dynamic> = [];
+        var i = 0;
+        for (b in bancosDelHeroe()) {
+            var items:Array<String> = [];
+            if (b != null) {
+                var n = entero(llamar("st.Inventory", "getTotalSlots", [b]), 0);
+                for (s in 0...n) {
+                    var it = llamar("st.Inventory", "getItem", [b, s]);
+                    if (it != null) items.push(texto(campo(it, "kind")));
+                }
+            }
+            info.push({indice: i, nulo: b == null, slots: b == null ? 0 : entero(llamar("st.Inventory", "getTotalSlots", [b]), 0),
+                items: items, alijo: b == null ? -1 : buscarItem(b, config.alijo)});
+            i++;
+        }
+        emitir("bancos", {lista: info});
+        resultado(id, "bancos", true, Json.stringify(info));
+    }
+
+    static function bancoRemotoCon(sacar:Bool):{banco:Dynamic, indice:Int} {
+        var bancos = bancosDelHeroe();
+        if (sacar) {
+            for (i in 0...bancos.length) if (bancos[i] != null && buscarItem(bancos[i], config.alijo) >= 0) return {banco: bancos[i], indice: i};
+            return null;
+        }
+        if (bancoRemoto >= 0 && bancoRemoto < bancos.length && bancos[bancoRemoto] != null) return {banco: bancos[bancoRemoto], indice: bancoRemoto};
+        return null;
+    }
+
+    static function cmdMoverAlijo(id:Int, sacar:Bool, remoto:Bool = false):Void {
         var accion = sacar ? "sacar_alijo" : "devolver_alijo";
         if (!exigirAlt(id, accion)) return;
-        if (ventanaBanco == null) return resultado(id, accion, false, "el stash no esta abierto");
-        var banco = llamar("ui.win.BankWindow", "getInventory", [ventanaBanco]);
+        var banco:Dynamic = null;
+        if (remoto) {
+            var r = bancoRemotoCon(sacar);
+            if (r == null) return resultado(id, accion, false, sacar ? "remoto: ningun banco del heroe contiene " + config.alijo + " (stash no cargado?)" : "remoto: no se de que banco salio el alijo");
+            banco = r.banco;
+            if (sacar) bancoRemoto = r.indice;
+        } else {
+            if (ventanaBanco == null) return resultado(id, accion, false, "el stash no esta abierto");
+            banco = llamar("ui.win.BankWindow", "getInventory", [ventanaBanco]);
+        }
         var hero = campo(gameApp, "hero");
         var loadout = campo(hero, "loadout");
         var bolsa = campo(loadout, "inventory");

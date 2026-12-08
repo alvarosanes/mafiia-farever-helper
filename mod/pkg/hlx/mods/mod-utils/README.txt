@@ -1,4 +1,4 @@
-Mod Utils (v0.20) - mod de Mafiia Farever Helper: lee el alijo y ejecuta comandos del bot
+Mod Utils (v0.21) - mod de Mafiia Farever Helper: lee el alijo y ejecuta comandos del bot
 =====================================================================================
 
 Instalacion
@@ -24,7 +24,8 @@ Eventos
 
 Comandos (bot/cw.py <accion> [k=v])
   ping, personajes, crear_alt [nombre=222], borrar_alt heroID=N, entrar nombre=111 [preparar=1], borrar_alts, salir,
-  equipar_montura, sacar_alijo, abrir_alijo, cerrar_propuesta, devolver_alijo,
+  equipar_montura, sacar_alijo [remoto=1], abrir_alijo, cerrar_propuesta, devolver_alijo [remoto=1],
+  bancos                     (0.21) lista hero.loadout.banks y donde esta el alijo; remoto=1 = sin abrir el banco (experimental)
   estado_heroe,
   ruta [archivo=ruta.json]   recorre los puntos de hlx/config/mod-utils/ruta.json
                              (eventos ruta_fin / ruta_parada{motivo})

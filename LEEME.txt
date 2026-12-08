@@ -46,6 +46,10 @@ Para parar: "Parar tras este intento" termina el intento en curso con el cache d
 al stash (es lo normal). "Parar ya" corta en el momento y el cache podría quedarse en el
 inventario del personaje desechable.
 
+Modo Wifi (Ajustes > Wifi): el bot saca, abre y devuelve el cache desde el punto de
+aparición usando el stash a distancia, sin montura, ruta ni banco (~16 s por intento en vez
+de ~35 s). Apagado, hace la ruta de siempre hasta el banco.
+
 
 IMPORTANTE
 ----------

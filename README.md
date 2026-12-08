@@ -4,6 +4,14 @@ Rerollea los caches de **Farever** (Hero Gear Cache II, Chaotic Gear Cache II, H
 Cache II) con personajes desechables hasta que salga la pieza que buscas. Cuando sale, te avisa y deja
 la ventana de elección abierta en el juego: **la pieza la eliges tú**.
 
+![Vista principal](capturas/principal.png)
+
+| Estadísticas | Fichas de las piezas |
+|---|---|
+| ![Estadísticas](capturas/estadisticas.png) | ![Fichas de piezas](capturas/piezas.png) |
+
+![Ajustes](capturas/ajustes.png)
+
 ## Descarga
 
 Descarga `Mafiia-Farever-Helper.zip` de la última versión en **[Releases](../../releases/latest)**,
@@ -26,6 +34,12 @@ La app comprueba todo esto y, si falta algo, te dice qué es y qué hacer.
 2. Abre el juego y quédate en la selección de personaje.
 3. Elige cache, clase y piezas (bonus de infusión y Prismatic). El buscador entiende abreviaturas.
 4. Pulsa **Iniciar**.
+
+### Modo Wifi
+
+En **Ajustes → Wifi** el bot usa el stash a distancia: saca, abre y devuelve el cache desde el punto de
+aparición, sin montura, ruta ni banco (~16 s por intento en vez de ~35 s). Apagado, hace la ruta de
+siempre hasta el banco.
 
 > **Importante:** el bot crea y borra solo personajes llamados `111`, `222`, `333` y `444` de nivel 5
 > o menos: no uses esos nombres. La clase que eliges en la app es la de los personajes que crea el bot.
