@@ -554,12 +554,83 @@ def intento(n, continuar=False):
     return "nada", prop
 
 
+SONIDO = os.path.join(AQUI, "sonido.json")  # {"archivo": "sonido_exito.mp3" | "", "nombre", "volumen": 0-1} (lo escribe la app)
+
+
+def pitidos_wav(volumen):
+    """WAV en memoria: 5 pitidos de 1200 Hz (300 ms, 150 ms de pausa) con el volumen pedido."""
+    import io
+    import math
+    import struct
+    import wave
+    hz, tasa = 1200, 44100
+    amp = int(32767 * 0.6 * max(0.0, min(1.0, volumen)))
+    muestras = bytearray()
+    for i in range(5):
+        n = int(tasa * 0.3)
+        for k in range(n):
+            env = min(1.0, k / 220, (n - k) / 220)  # sin chasquidos al empezar/acabar
+            muestras += struct.pack("<h", int(amp * env * math.sin(2 * math.pi * hz * k / tasa)))
+        if i < 4:
+            muestras += b"\0\0" * int(tasa * 0.15)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(tasa)
+        w.writeframes(bytes(muestras))
+    return buf.getvalue()
+
+
+def reproducir_archivo(ruta, volumen, max_s=30):
+    """Reproduce un audio (mp3, wav, wma, m4a...) con MCI de Windows. Devuelve False si no se pudo."""
+    import ctypes
+    mci = ctypes.windll.winmm.mciSendStringW
+    buf = ctypes.create_unicode_buffer(64)
+    alias = "exito_bot"
+    mci(f"close {alias}", None, 0, None)
+    if mci(f'open "{ruta}" type mpegvideo alias {alias}', None, 0, None) != 0:
+        return False
+    try:
+        mci(f"setaudio {alias} volume to {int(1000 * max(0.0, min(1.0, volumen)))}", None, 0, None)
+        if mci(f"play {alias}", None, 0, None) != 0:
+            return False
+        fin = time.time() + max_s
+        while time.time() < fin:
+            time.sleep(0.2)
+            mci(f"status {alias} mode", buf, 64, None)
+            if buf.value != "playing":
+                break
+        return True
+    finally:
+        mci(f"close {alias}", None, 0, None)
+
+
 def alarma():
+    cfg = {}
+    try:
+        with open(SONIDO, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except Exception:
+        pass
+    try:
+        volumen = float(cfg.get("volumen", 1.0))
+    except Exception:
+        volumen = 1.0
+    if volumen <= 0:
+        return
+    archivo = cfg.get("archivo") or ""
+    if archivo:
+        ruta = archivo if os.path.isabs(archivo) else os.path.join(AQUI, archivo)
+        try:
+            if os.path.isfile(ruta) and reproducir_archivo(ruta, volumen):
+                return
+            log(f"No se pudo reproducir el sonido elegido ({archivo}): suena el pitido")
+        except Exception as e:
+            log(f"No se pudo reproducir el sonido elegido ({e}): suena el pitido")
     try:
         import winsound
-        for _ in range(5):
-            winsound.Beep(1200, 300)
-            time.sleep(0.15)
+        winsound.PlaySound(pitidos_wav(volumen), winsound.SND_MEMORY)
     except Exception:
         pass
 

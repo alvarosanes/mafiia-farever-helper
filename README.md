@@ -41,6 +41,11 @@ En **Ajustes → Wifi** el bot usa el stash a distancia: saca, abre y devuelve e
 aparición, sin montura, ruta ni banco (~16 s por intento en vez de ~35 s). Apagado, hace la ruta de
 siempre hasta el banco.
 
+### Sonido al encontrar pieza
+
+En **Ajustes → Sonido al encontrar pieza** puedes elegir tu propio archivo de audio (mp3, wav, wma, m4a)
+en lugar del pitido, ajustar el volumen y probarlo. El bot lo usa al momento, sin reiniciar.
+
 > **Importante:** el bot crea y borra solo personajes llamados `111`, `222`, `333` y `444` de nivel 5
 > o menos: no uses esos nombres. La clase que eliges en la app es la de los personajes que crea el bot.
 > Úsalo bajo tu responsabilidad: automatizar acciones puede ir contra las normas del juego.

@@ -50,6 +50,10 @@ Modo Wifi (Ajustes > Wifi): el bot saca, abre y devuelve el cache desde el punto
 aparición usando el stash a distancia, sin montura, ruta ni banco (~16 s por intento en vez
 de ~35 s). Apagado, hace la ruta de siempre hasta el banco.
 
+Sonido (Ajustes > Sonido al encontrar pieza): con "Cambiar..." eliges un archivo de audio
+(mp3, wav, wma, m4a) que sonará cuando el bot encuentre una pieza; "Por defecto" vuelve al
+pitido. El deslizador ajusta el volumen y "Probar" lo reproduce. No hace falta reiniciar el bot.
+
 
 IMPORTANTE
 ----------

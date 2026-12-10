@@ -788,6 +788,7 @@ namespace FareverReroll
             panelAj.Children.Add(filaJ);
             panelAj.Children.Add(Etiqueta("Bot"));
             panelAj.Children.Add(opc);
+            panelAj.Children.Add(PanelSonido());
             // aplicar: reinicia el bot de forma segura (termina el intento en curso, con el cache
             // devuelto, y vuelve a arrancar solo con los ajustes nuevos)
             var pieAj = new Border { BorderBrush = BORDE, BorderThickness = new Thickness(0, 1, 0, 0), Margin = new Thickness(0, 14, 0, 0), Padding = new Thickness(0, 14, 0, 0) };
@@ -1782,7 +1783,7 @@ namespace FareverReroll
             }
             catch { return "?"; }
         }
-        const string VERSION_APP = "1.1";
+        const string VERSION_APP = "1.2";
         static string Hash(string f)
         {
             using (var s = File.OpenRead(f)) using (var h = SHA256.Create()) return Convert.ToBase64String(h.ComputeHash(s));
@@ -2654,6 +2655,186 @@ namespace FareverReroll
             }
         }
 
+        // ------------------------------------------------ sonido al encontrar pieza (bot/sonido.json)
+        // {"archivo": "sonido_exito.<ext>" (copia en bot/) o "", "nombre": nombre original, "volumen": 0-1}.
+        // Lo lee bucle.py en el momento de sonar, asi que no hace falta reiniciar el bot.
+        string SONIDO_JSON { get { return Path.Combine(dirBot, "sonido.json"); } }
+        static readonly string[] EXT_AUDIO = { ".mp3", ".wav", ".wma", ".m4a", ".aac" };
+        TextBlock txtSonido; Button btnSonidoDefecto; Slider sldVolumen; TextBlock txtVolumen;
+        System.Windows.Media.MediaPlayer reproductor; System.Media.SoundPlayer pitido;
+
+        string SonidoArchivo() { return J.S(J.Leer(SONIDO_JSON), "archivo"); }
+        double SonidoVolumen() { return Math.Max(0, Math.Min(1, J.D(J.Leer(SONIDO_JSON), "volumen", 1.0))); }
+
+        void GuardarSonido(string archivo, string nombre, double volumen)
+        {
+            try
+            {
+                J.Escribir(SONIDO_JSON, new Dictionary<string, object> {
+                    { "archivo", archivo ?? "" }, { "nombre", nombre ?? "" }, { "volumen", Math.Round(volumen, 2) } });
+            }
+            catch { }
+        }
+
+        FrameworkElement PanelSonido()
+        {
+            var panel = new StackPanel { Margin = new Thickness(0, 14, 0, 0) };
+            panel.Children.Add(Etiqueta("Sonido al encontrar pieza"));
+            var fila = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
+            var bots = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            var probar = new Button { Content = "▶ Probar", Style = Est("Boton"), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(8, 0, 0, 0), ToolTip = "Escucha el sonido con el volumen elegido" };
+            probar.Click += (s, e) => ProbarSonido();
+            btnSonidoDefecto = new Button { Content = "Por defecto", Style = Est("Boton"), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(8, 0, 0, 0), ToolTip = "Vuelve al pitido de siempre" };
+            btnSonidoDefecto.Click += (s, e) => { PararSonido(); BorrarCopiasSonido(null); GuardarSonido("", "", sldVolumen.Value / 100); PintarSonido(); };
+            var elegir = new Button { Content = "Cambiar…", Style = Est("Boton"), Padding = new Thickness(12, 6, 12, 6), Margin = new Thickness(8, 0, 0, 0), ToolTip = "Elige un archivo de audio (mp3, wav, wma, m4a)" };
+            elegir.Click += (s, e) => ElegirSonido();
+            bots.Children.Add(probar); bots.Children.Add(btnSonidoDefecto); bots.Children.Add(elegir);
+            // nombre del archivo en su propia linea (los nombres largos no caben junto a los botones)
+            txtSonido = T("", 12, TEXTO, FontWeights.Normal); txtSonido.Margin = new Thickness(0, 0, 0, 8);
+            txtSonido.TextTrimming = TextTrimming.CharacterEllipsis;
+            panel.Children.Add(txtSonido);
+            bots.HorizontalAlignment = HorizontalAlignment.Right;
+            fila.Children.Add(bots);
+            panel.Children.Add(fila);
+            var filaVol = new DockPanel();
+            var lblVol = T("Volumen", 12, APAGADO, FontWeights.Normal); lblVol.VerticalAlignment = VerticalAlignment.Center; lblVol.Margin = new Thickness(0, 0, 12, 0);
+            DockPanel.SetDock(lblVol, Dock.Left); filaVol.Children.Add(lblVol);
+            txtVolumen = T("", 12, TEXTO, FontWeights.SemiBold); txtVolumen.Width = 42; txtVolumen.TextAlignment = TextAlignment.Right; txtVolumen.VerticalAlignment = VerticalAlignment.Center;
+            DockPanel.SetDock(txtVolumen, Dock.Right); filaVol.Children.Add(txtVolumen);
+            sldVolumen = new Slider { Style = Est("Volumen"), Minimum = 0, Maximum = 100, SmallChange = 5, LargeChange = 10, IsSnapToTickEnabled = true, TickFrequency = 5, IsMoveToPointEnabled = true,
+                Value = Math.Round(SonidoVolumen() * 100), VerticalAlignment = VerticalAlignment.Center };
+            sldVolumen.ValueChanged += (s, e) =>
+            {
+                txtVolumen.Text = (int)sldVolumen.Value + " %";
+                if (reproductor != null) reproductor.Volume = sldVolumen.Value / 100;
+            };
+            // se guarda al soltar (no en cada paso del arrastre)
+            sldVolumen.PreviewMouseLeftButtonUp += (s, e) => GuardarVolumen();
+            sldVolumen.KeyUp += (s, e) => GuardarVolumen();
+            filaVol.Children.Add(sldVolumen);
+            panel.Children.Add(filaVol);
+            PintarSonido();
+            return panel;
+        }
+
+        void GuardarVolumen()
+        {
+            var o = J.Leer(SONIDO_JSON);
+            GuardarSonido(J.S(o, "archivo"), J.S(o, "nombre"), sldVolumen.Value / 100);
+        }
+
+        void PintarSonido()
+        {
+            if (txtSonido == null) return;
+            var o = J.Leer(SONIDO_JSON);
+            var archivo = J.S(o, "archivo");
+            bool propio = archivo != "" && File.Exists(Path.Combine(dirBot, archivo));
+            txtSonido.Text = propio ? "♪ " + (J.S(o, "nombre") != "" ? J.S(o, "nombre") : archivo) : "Pitido por defecto";
+            txtSonido.ToolTip = txtSonido.Text;
+            txtSonido.Foreground = propio ? TEXTO : APAGADO;
+            btnSonidoDefecto.Visibility = propio ? Visibility.Visible : Visibility.Collapsed;
+            txtVolumen.Text = (int)sldVolumen.Value + " %";
+        }
+
+        /** Borra las copias anteriores (bot/sonido_exito.*), menos la indicada. */
+        void BorrarCopiasSonido(string salvo)
+        {
+            try
+            {
+                foreach (var f in Directory.GetFiles(dirBot, "sonido_exito.*"))
+                    if (salvo == null || !string.Equals(Path.GetFileName(f), salvo, StringComparison.OrdinalIgnoreCase)) File.Delete(f);
+            }
+            catch { }
+        }
+
+        void ElegirSonido()
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog
+            {
+                Title = "Elige el sonido para cuando encuentre una pieza",
+                Filter = "Audio (*.mp3;*.wav;*.wma;*.m4a;*.aac)|*.mp3;*.wav;*.wma;*.m4a;*.aac",
+                CheckFileExists = true
+            };
+            if (dlg.ShowDialog(this) != true) return;
+            var ext = Path.GetExtension(dlg.FileName).ToLowerInvariant();
+            if (Array.IndexOf(EXT_AUDIO, ext) < 0)
+            {
+                MessageBox.Show(this, "Ese tipo de archivo no se puede usar. Elige un mp3, wav, wma, m4a o aac.", "Mafiia Farever Helper", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            PararSonido();
+            // copia dentro de bot/ para que siga sonando aunque el original se mueva o se borre
+            var copia = "sonido_exito" + ext;
+            try
+            {
+                BorrarCopiasSonido(null);
+                File.Copy(dlg.FileName, Path.Combine(dirBot, copia), true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "No he podido copiar el archivo:\n\n" + ex.Message, "Mafiia Farever Helper", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            GuardarSonido(copia, Path.GetFileName(dlg.FileName), sldVolumen.Value / 100);
+            PintarSonido();
+            ProbarSonido();
+        }
+
+        void PararSonido()
+        {
+            try { if (reproductor != null) { reproductor.Stop(); reproductor.Close(); reproductor = null; } } catch { }
+            try { if (pitido != null) { pitido.Stop(); pitido.Dispose(); pitido = null; } } catch { }
+        }
+
+        void ProbarSonido()
+        {
+            PararSonido();
+            double vol = sldVolumen.Value / 100;
+            var archivo = SonidoArchivo();
+            var ruta = archivo == "" ? "" : Path.Combine(dirBot, archivo);
+            if (ruta != "" && File.Exists(ruta))
+            {
+                reproductor = new System.Windows.Media.MediaPlayer();
+                reproductor.MediaFailed += (s, e) => MessageBox.Show(this, "No se puede reproducir ese archivo. Prueba con otro (mp3 o wav).", "Mafiia Farever Helper", MessageBoxButton.OK, MessageBoxImage.Warning);
+                reproductor.Open(new Uri(ruta));
+                reproductor.Volume = vol;
+                reproductor.Play();
+                return;
+            }
+            if (vol <= 0) return;
+            pitido = new System.Media.SoundPlayer(new MemoryStream(PitidosWav(vol)));
+            pitido.Play();
+        }
+
+        /** Igual que pitidos_wav() de bucle.py: 5 pitidos de 1200 Hz (300 ms, 150 ms de pausa). */
+        static byte[] PitidosWav(double volumen)
+        {
+            const int hz = 1200, tasa = 44100;
+            double amp = 32767 * 0.6 * Math.Max(0, Math.Min(1, volumen));
+            var datos = new MemoryStream();
+            var w = new BinaryWriter(datos);
+            int n = (int)(tasa * 0.3), pausa = (int)(tasa * 0.15);
+            for (int i = 0; i < 5; i++)
+            {
+                for (int k = 0; k < n; k++)
+                {
+                    double env = Math.Min(1.0, Math.Min(k / 220.0, (n - k) / 220.0));
+                    w.Write((short)(amp * env * Math.Sin(2 * Math.PI * hz * k / tasa)));
+                }
+                if (i < 4) for (int k = 0; k < pausa; k++) w.Write((short)0);
+            }
+            w.Flush();
+            var pcm = datos.ToArray();
+            var wav = new MemoryStream();
+            var o = new BinaryWriter(wav);
+            o.Write(Encoding.ASCII.GetBytes("RIFF")); o.Write(36 + pcm.Length); o.Write(Encoding.ASCII.GetBytes("WAVE"));
+            o.Write(Encoding.ASCII.GetBytes("fmt ")); o.Write(16); o.Write((short)1); o.Write((short)1);
+            o.Write(tasa); o.Write(tasa * 2); o.Write((short)2); o.Write((short)16);
+            o.Write(Encoding.ASCII.GetBytes("data")); o.Write(pcm.Length); o.Write(pcm);
+            o.Flush();
+            return wav.ToArray();
+        }
+
         TextBlock txtCarpeta, txtCarpetaEstado; Button btnCarpeta, btnDetectar;
         void PintarJuego()
         {
@@ -3142,6 +3323,40 @@ namespace FareverReroll
             <Setter TargetName='bola' Property='Fill' Value='White'/>
           </Trigger>
         </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key='Volumen' TargetType='Slider'>
+    <Setter Property='Cursor' Value='Hand'/>
+    <Setter Property='Focusable' Value='True'/>
+    <Setter Property='Template'><Setter.Value>
+      <ControlTemplate TargetType='Slider'>
+        <Grid Height='22' Background='Transparent'>
+          <Border Height='6' CornerRadius='3' Background='#2A303C' VerticalAlignment='Center'/>
+          <Track x:Name='PART_Track'>
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Command='Slider.DecreaseLarge' Focusable='False'>
+                <RepeatButton.Template><ControlTemplate TargetType='RepeatButton'>
+                  <Border Height='6' CornerRadius='3,0,0,3' Background='#7C5CFF'/>
+                </ControlTemplate></RepeatButton.Template>
+              </RepeatButton>
+            </Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Command='Slider.IncreaseLarge' Focusable='False'>
+                <RepeatButton.Template><ControlTemplate TargetType='RepeatButton'>
+                  <Border Background='Transparent'/>
+                </ControlTemplate></RepeatButton.Template>
+              </RepeatButton>
+            </Track.IncreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb><Thumb.Template><ControlTemplate TargetType='Thumb'>
+                <Ellipse x:Name='bola' Width='16' Height='16' Fill='White'/>
+                <ControlTemplate.Triggers>
+                  <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='bola' Property='Fill' Value='#D9D0FF'/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate></Thumb.Template></Thumb>
+            </Track.Thumb>
+          </Track>
+        </Grid>
       </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType='ScrollBar'>

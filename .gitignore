@@ -10,6 +10,8 @@ bot/estado_bot.json
 bot/args_lanzados.txt
 bot/juego.json
 bot/ventana.json
+bot/sonido.json
+bot/sonido_exito.*
 bot/anomalias*.jsonl
 bot/anomalias_vistas.txt
 bot/bucle.log
